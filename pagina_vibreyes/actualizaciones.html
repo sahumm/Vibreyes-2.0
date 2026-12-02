@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Actualizaciones — Vibreyes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="actualizaciones.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="img/logo.jpeg">
+  <link rel="apple-touch-icon" href="img/logo.jpeg">
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-bg-grid"></div>
+
+  <!-- NAV -->
+  <nav id="navbar" class="scrolled">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="18" cy="18" rx="16" ry="10" stroke="url(#eye-grad)" stroke-width="2"/>
+            <circle cx="18" cy="18" r="5" fill="url(#eye-grad)"/>
+            <circle cx="20" cy="16" r="1.5" fill="#fff" opacity="0.7"/>
+            <line x1="2" y1="18" x2="8" y2="18" stroke="#00e5ff" stroke-width="1.5" opacity="0.5"/>
+            <line x1="28" y1="18" x2="34" y2="18" stroke="#00e5ff" stroke-width="1.5" opacity="0.5"/>
+            <defs>
+              <linearGradient id="eye-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00e5ff"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-name">VIBREYES</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#inicio" class="nav-link">Inicio</a></li>
+        <li><a href="index.html#lentes" class="nav-link">Sobre los Lentes</a></li>
+        <li><a href="index.html#historia" class="nav-link">Nuestra Historia</a></li>
+        <li><a href="index.html#impacto" class="nav-link">Impacto Social</a></li>
+        <li><a href="index.html#manual" class="nav-link">Manual</a></li>
+        <li><a href="index.html#preguntas" class="nav-link">Preguntas</a></li>
+        <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="actualizaciones.html" class="nav-link nav-link-updates active">Actualizaciones</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HEADER -->
+  <header class="upd-header">
+    <div class="upd-header-inner">
+      <span class="section-tag">ACTUALIZACIONES DEL PROYECTO</span>
+      <h1 class="upd-title"><span class="accent">Vibreyes</span></h1>
+      <p class="upd-desc">Seguimiento en tiempo real del desarrollo, avances y logros del proyecto.</p>
+      <div class="upd-counter">
+        <span class="share-tech" id="totalUpdates">— actualizaciones</span>
+        <div class="active-dot"></div>
+        <span class="share-tech">Proyecto activo</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTROS -->
+  <div class="upd-filters">
+    <div class="upd-filters-inner">
+      <button class="filter-btn active" data-filter="all">Todas</button>
+      <button class="filter-btn" data-filter="hardware">Hardware</button>
+      <button class="filter-btn" data-filter="software">Software</button>
+      <button class="filter-btn" data-filter="competencia">Competencia</button>
+      <button class="filter-btn" data-filter="diseno">Diseño</button>
+      <button class="filter-btn" data-filter="logro">Logro</button>
+    </div>
+  </div>
+
+  <!-- GRID DE ACTUALIZACIONES -->
+  <!--
+  ╔═══════════════════════════════════════════════╗
+  ║  CÓMO AGREGAR UNA NUEVA ACTUALIZACIÓN         ║
+  ╠═══════════════════════════════════════════════╣
+  ║  1. Copia un bloque <article> completo        ║
+  ║  2. Pégalo ANTES del primer <article>         ║
+  ║  3. Cambia:                                   ║
+  ║     data-categoria → hardware | software |    ║
+  ║                       competencia | diseno |  ║
+  ║                       logro                   ║
+  ║     upd-tag         → texto de la etiqueta    ║
+  ║     upd-date        → la fecha                ║
+  ║     upd-title-card  → el título               ║
+  ║     upd-text        → la descripción          ║
+  ║     img src         → ruta de tu imagen       ║
+  ║  4. Si no hay imagen, borra el div.upd-img    ║
+  ╚═══════════════════════════════════════════════╝
+  -->
+  <main class="upd-grid" id="updGrid">
+
+    <article class="upd-card reveal" data-categoria="software">
+      <div class="upd-img">
+        <img src="img/logo.jpeg" alt="Competencia estatal Vibreyes" />
+        <div class="upd-img-overlay"></div>
+      </div>
+      <div class="upd-body">
+        <div class="upd-meta">
+          <span class="upd-tag tag-software">Software</span>
+          <span class="upd-date">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2026
+          </span>
+        </div>
+        <h2 class="upd-title-card">Actualización de Software</h2>
+        <p class="upd-text">Se esta trbajando en un software para reemplazar el uso de sensores por un modelo de vision por computadora que pueda detectar objetos y muchas mas cosas.</p>
+        <div class="upd-footer-card">
+          <span class="upd-chip">Implementación de tecnología</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="upd-card reveal" data-categoria="competencia">
+      <div class="upd-img">
+        <img src="img/estatal.jpeg" alt="Competencia estatal Vibreyes" />
+        <div class="upd-img-overlay"></div>
+      </div>
+      <div class="upd-body">
+        <div class="upd-meta">
+          <span class="upd-tag tag-competencia">Competencia</span>
+          <span class="upd-date">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2026
+          </span>
+        </div>
+        <h2 class="upd-title-card">Competencia Estatal — Ciudad Valles, S.L.P.</h2>
+        <p class="upd-text">Vibreyes avanzó a competencia estatal en Ciudad Valles, San Luis Potosí. El equipo presentó dos modelos físicos funcionales, una protoboard operativa y un póster técnico ante jueces evaluadores. Un logro que valida el trabajo y el impacto potencial del proyecto.</p>
+        <div class="upd-footer-card">
+          <span class="upd-chip">3er Lugar Estatal</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="upd-card reveal" data-categoria="diseno">
+      <div class="upd-img">
+        <img src="img/pagina.png" alt="Página web Vibreyes" />
+        <div class="upd-img-overlay"></div>
+      </div>
+      <div class="upd-body">
+        <div class="upd-meta">
+          <span class="upd-tag tag-diseno">Diseño</span>
+          <span class="upd-date">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2026
+          </span>
+        </div>
+        <h2 class="upd-title-card">Lanzamiento del sitio web oficial</h2>
+        <p class="upd-text">Se publicó el sitio web oficial de Vibreyes con diseño dark futurista, secciones de historia, tecnología, impacto social, manual de usuario y formulario de contacto integrado.</p>
+        <div class="upd-footer-card">
+          <span class="upd-chip">HTML / CSS / JS</span>
+          <span class="upd-chip">Netlify</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="upd-card reveal" data-categoria="hardware">
+      <div class="upd-img">
+        <img src="img/lentes3d.jpeg" alt="PCB personalizada Vibreyes" />
+        <div class="upd-img-overlay"></div>
+      </div>
+      <div class="upd-body">
+        <div class="upd-meta">
+          <span class="upd-tag tag-hardware">Hardware</span>
+          <span class="upd-date">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2026
+          </span>
+        </div>
+        <h2 class="upd-title-card">Se mejoro el diseño de los lentes</h2>
+        <p class="upd-text">Se diseño e imprimio un modelo en 3D para mejorar la ergonomía y comodidad del usuario. Ademas que nos permitio compactar el diseño.</p>
+        <div class="upd-footer-card">
+          <span class="upd-chip">ATmega328P</span>
+          <span class="upd-chip">100g</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="upd-card reveal" data-categoria="software">
+      <div class="upd-img">
+        <img src="img/vibrador.jpeg" alt="Código de Vibreyes" />
+        <div class="upd-img-overlay"></div>
+      </div>
+      <div class="upd-body">
+        <div class="upd-meta">
+          <span class="upd-tag tag-software">Software</span>
+          <span class="upd-date">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2026
+          </span>
+        </div>
+        <h2 class="upd-title-card">Arquitectura de máquina de estados</h2>
+        <p class="upd-text">Se reescribió el firmware del Arduino con una arquitectura de máquina de estados no bloqueante para el control simultáneo de los dos sensores ultrasónicos HC-SR04, eliminando los retrasos del código anterior basado en delays.</p>
+        <div class="upd-footer-card">
+          <span class="upd-chip">Embedded C</span>
+          <span class="upd-chip">200ms respuesta</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="upd-card reveal" data-categoria="logro">
+      <div class="upd-img">
+        <img src="img/primer_modelo.jpeg" alt="Prototipo Vibreyes" />
+        <div class="upd-img-overlay"></div>
+      </div>
+      <div class="upd-body">
+        <div class="upd-meta">
+          <span class="upd-tag tag-logro">Logro</span>
+          <span class="upd-date">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            2025
+          </span>
+        </div>
+        <h2 class="upd-title-card">Primer prototipo funcional</h2>
+        <p class="upd-text">Se completó el primer prototipo funcional de los lentes Vibreyes con sensores ultrasónicos integrados en un armazón y motores de vibración en las patillas. El sistema detecta obstáculos en un rango de 30 a 160 cm con feedback háptico inmediato. Y se paso a la siguiente etapa.</p>
+        <div class="upd-footer-card">
+          <span class="upd-chip">HC-SR04</span>
+          <span class="upd-chip">Vibración háptica</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div class="upd-empty" id="updEmpty">
+    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <p>No hay actualizaciones en esta categoría aún.</p>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+              <ellipse cx="18" cy="18" rx="16" ry="10" stroke="url(#eye-grad2)" stroke-width="2"/>
+              <circle cx="18" cy="18" r="5" fill="url(#eye-grad2)"/>
+              <defs>
+                <linearGradient id="eye-grad2" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00e5ff"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-name">VIBREYES</span>
+        </div>
+        <p class="footer-tagline">Tecnología para una movilidad más inteligente.</p>
+      </div>
+      <div class="footer-links">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="index.html#inicio">Inicio</a></li>
+          <li><a href="index.html#lentes">Sobre los lentes</a></li>
+          <li><a href="index.html#historia">Nuestra historia</a></li>
+          <li><a href="actualizaciones.html">Actualizaciones</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h5>Proyecto</h5>
+        <ul>
+          <li><a href="index.html#preguntas">Preguntas</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+          <li><a href="manual_vibreyes.pdf" download>Descargar Manual</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Vibreyes. Todos los derechos reservados.</p>
+      <p class="footer-sub">Proyecto de innovación estudiantil — San Luis Potosí, México</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="actualizaciones.js"></script>
+</body>
+</html>

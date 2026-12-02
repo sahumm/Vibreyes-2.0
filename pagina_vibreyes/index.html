@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibreyes — Lentes Inteligentes</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="img/logo.jpeg">
+<link rel="apple-touch-icon" href="img/logo.jpeg">
+</head>
+<body>
+
+  <!-- CURSOR PERSONALIZADO -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- PARTÍCULAS DE FONDO -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#inicio" class="logo">
+        <div class="logo-icon">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="18" cy="18" rx="16" ry="10" stroke="url(#eye-grad)" stroke-width="2"/>
+            <circle cx="18" cy="18" r="5" fill="url(#eye-grad)"/>
+            <circle cx="20" cy="16" r="1.5" fill="#fff" opacity="0.7"/>
+            <line x1="2" y1="18" x2="8" y2="18" stroke="#00e5ff" stroke-width="1.5" opacity="0.5"/>
+            <line x1="28" y1="18" x2="34" y2="18" stroke="#00e5ff" stroke-width="1.5" opacity="0.5"/>
+            <defs>
+              <linearGradient id="eye-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00e5ff"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-name">VIBREYES</span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+        <li><a href="#lentes" class="nav-link">Sobre los Lentes</a></li>
+        <li><a href="#historia" class="nav-link">Nuestra Historia</a></li>
+        <li><a href="#impacto" class="nav-link">Impacto Social</a></li>
+        <li><a href="#manual" class="nav-link">Manual</a></li>
+        <li><a href="#preguntas" class="nav-link">Preguntas</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        <li><a href="actualizaciones.html" target="_blank" class="nav-link nav-link-updates">Actualizaciones</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-scan-line"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Proyecto de Innovación Tecnológica
+      </div>
+
+      <h1 class="hero-title">
+        <span class="title-line">VER SIN</span>
+        <span class="title-line accent">LÍMITES.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Lentes inteligentes que convierten el entorno en señales de vibración,
+        ayudando a personas con discapacidad visual a desplazarse con total
+        <strong>seguridad e independencia</strong>.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#lentes" class="btn-primary">
+          <span>Conoce cómo funciona</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#historia" class="btn-ghost">Nuestra historia</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-target="30">0</span><span>cm</span>
+          <p>Detección mínima</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="160">0</span><span>cm</span>
+          <p>Detección máxima</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="200">0</span><span>ms</span>
+          <p>Tiempo de respuesta</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="100">0</span><span>g</span>
+          <p>Peso total</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="glasses-container">
+        <svg class="glasses-svg" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Marco -->
+          <defs>
+            <linearGradient id="frame-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00e5ff"/>
+              <stop offset="50%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#00e5ff"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <radialGradient id="lens-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#0d1b2a" stop-opacity="0.8"/>
+              <stop offset="100%" stop-color="#001122" stop-opacity="0.95"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Patillas -->
+          <line x1="10" y1="105" x2="80" y2="105" stroke="url(#frame-grad)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+          <line x1="340" y1="105" x2="410" y2="105" stroke="url(#frame-grad)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+
+          <!-- Puente nasal -->
+          <path d="M170 105 Q210 115 250 105" stroke="url(#frame-grad)" stroke-width="3" fill="none" filter="url(#glow)"/>
+
+          <!-- Lente izquierdo -->
+          <rect x="50" y="65" width="120" height="80" rx="20" fill="url(#lens-grad)" stroke="url(#frame-grad)" stroke-width="2.5" filter="url(#glow)"/>
+
+          <!-- Lente derecho -->
+          <rect x="250" y="65" width="120" height="80" rx="20" fill="url(#lens-grad)" stroke="url(#frame-grad)" stroke-width="2.5" filter="url(#glow)"/>
+
+          <!-- Sensor izquierdo -->
+          <circle cx="90" cy="105" r="8" fill="#00e5ff" opacity="0.8" filter="url(#glow)"/>
+          <circle cx="90" cy="105" r="4" fill="#fff"/>
+          <circle cx="90" cy="105" r="14" fill="none" stroke="#00e5ff" stroke-width="1" opacity="0.4" class="pulse-ring"/>
+
+          <!-- Sensor derecho -->
+          <circle cx="330" cy="105" r="8" fill="#7c3aed" opacity="0.8" filter="url(#glow)"/>
+          <circle cx="330" cy="105" r="4" fill="#fff"/>
+          <circle cx="330" cy="105" r="14" fill="none" stroke="#7c3aed" stroke-width="1" opacity="0.4" class="pulse-ring"/>
+
+          <!-- Sensor central izq -->
+          <circle cx="140" cy="100" r="5" fill="#00e5ff" opacity="0.6" filter="url(#glow)"/>
+          <circle cx="140" cy="100" r="2.5" fill="#fff"/>
+
+          <!-- Sensor central der -->
+          <circle cx="280" cy="100" r="5" fill="#7c3aed" opacity="0.6" filter="url(#glow)"/>
+          <circle cx="280" cy="100" r="2.5" fill="#fff"/>
+
+          <!-- Líneas de detección -->
+          <line x1="90" y1="105" x2="50" y2="80" stroke="#00e5ff" stroke-width="1" opacity="0.3" stroke-dasharray="4,4" class="scan-line-anim"/>
+          <line x1="90" y1="105" x2="50" y2="130" stroke="#00e5ff" stroke-width="1" opacity="0.3" stroke-dasharray="4,4" class="scan-line-anim"/>
+          <line x1="330" y1="105" x2="370" y2="80" stroke="#7c3aed" stroke-width="1" opacity="0.3" stroke-dasharray="4,4" class="scan-line-anim"/>
+          <line x1="330" y1="105" x2="370" y2="130" stroke="#7c3aed" stroke-width="1" opacity="0.3" stroke-dasharray="4,4" class="scan-line-anim"/>
+
+          <!-- Reflejo en lente izq -->
+          <ellipse cx="95" cy="82" rx="18" ry="6" fill="white" opacity="0.06" transform="rotate(-20 95 82)"/>
+          <!-- Reflejo en lente der -->
+          <ellipse cx="295" cy="82" rx="18" ry="6" fill="white" opacity="0.06" transform="rotate(-20 295 82)"/>
+
+          <!-- Motores de vibración -->
+          <rect x="58" y="130" width="28" height="8" rx="3" fill="#7c3aed" opacity="0.7" filter="url(#glow)"/>
+          <rect x="334" y="130" width="28" height="8" rx="3" fill="#7c3aed" opacity="0.7" filter="url(#glow)"/>
+
+          <!-- Labels -->
+          <text x="72" y="155" font-family="Share Tech Mono" font-size="8" fill="#00e5ff" opacity="0.7" text-anchor="middle">SENSOR</text>
+          <text x="348" y="155" font-family="Share Tech Mono" font-size="8" fill="#7c3aed" opacity="0.7" text-anchor="middle">MOTOR</text>
+        </svg>
+
+        <!-- Ondas de detección animadas -->
+        <div class="detect-wave w1"></div>
+        <div class="detect-wave w2"></div>
+        <div class="detect-wave w3"></div>
+      </div>
+
+      <div class="glasses-label">
+        <span class="share-tech">Sistema de detección activo</span>
+        <div class="active-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE LOS LENTES -->
+  <section id="lentes" class="section lentes-section">
+    <div class="section-header reveal">
+      <span class="section-tag">TECNOLOGÍA</span>
+      <h2 class="section-title">Sobre los <span class="accent">Lentes</span></h2>
+      <p class="section-desc">Una solución portátil, accesible y de respuesta inmediata diseñada para quienes más lo necesitan.</p>
+    </div>
+
+    <div class="features-grid reveal">
+      <div class="feature-card">
+        <div class="card-icon">
+          <img src="img/deteccion_obstaculos.png" alt="" width="60" height="60">
+        </div>
+        <h3>Detección de obstáculos</h3>
+        <p>Sensores ultrasónicos HC-SR04 detectan objetos en un rango de 30 a 160 cm tanto en interiores como exteriores.</p>
+        <div class="card-chip">HC-SR04</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">
+          <img src="img/alerta_e_impacto.png" alt="" width="60" height="60">
+        </div>
+        <h3>Alerta por vibración</h3>
+        <p>Motores de vibración en las patillas del armazón alertan al usuario de forma intuitiva y silenciosa. Sin depender del sonido.</p>
+        <div class="card-chip">FEEDBACK HÁPTICO</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">
+          <img src="img/cerebro_arduino.png" alt="" width="60" height="60">
+        </div>
+        <h3>Cerebro Arduino</h3>
+        <p>Microcontrolador ATmega328P que procesa las señales del sensor en tiempo real con una respuesta de apenas 200 ms.</p>
+        <div class="card-chip">ATmega328P</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">
+          <img src="img/pcb_personalizado.png" alt="" width="60" height="60">
+        </div>
+        <h3>PCB personalizado</h3>
+        <p>Placa de circuito impreso compacta que integra todos los componentes en un diseño ligero de tan solo 100 gramos.</p>
+        <div class="card-chip">100g TOTAL</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">
+          <img src="img/respuesta_inmediata.png" alt="" width="60" height="60">
+        </div>
+        <h3>Respuesta inmediata</h3>
+        <p>200 ms de tiempo de respuesta para garantizar una alerta oportuna antes de que el usuario contacte el obstáculo.</p>
+        <div class="card-chip">200ms</div>
+      </div>
+
+      <div class="feature-card">
+        <div class="card-icon">
+          <img src="img/diseño_inclusivo.png" alt="" width="60" height="60">
+        </div>
+        <h3>Diseño inclusivo</h3>
+        <p>Pensado para cualquier persona con discapacidad visual. Sin pantallas, sin apps, sin curva de aprendizaje compleja.</p>
+        <div class="card-chip">ACCESIBLE</div>
+      </div>
+    </div>
+
+    <div class="tech-banner reveal">
+      <div class="tech-banner-inner">
+        <img src="img/lentes.png" alt="Lentes Vibreyes" width="150" height="150">
+        <div class="tech-sep"></div>
+        <img src="img/baston.png" alt="Bastón blanco tradicional" width="150" height="150">
+        <div class="tech-sep"></div>
+        <img src="img/Diana.png" alt="Objetivos claros" width="150" height="150">
+        <div class="tech-sep"></div>
+        <img src="img/Perro guia.png" alt="Más alternativas" width="150" height="150">
+        <div class="tech-sep"></div>
+        <img src="img/Investigacion.png" alt="Investigación a profundidad" width="150" height="150">
+      </div>
+    </div>
+  </section>
+
+  <!-- NUESTRA HISTORIA -->
+  <section id="historia" class="section historia-section">
+    <div class="section-header reveal">
+      <span class="section-tag">ORIGEN</span>
+      <h2 class="section-title">Nuestra <span class="accent">Historia</span></h2>
+      <p class="section-desc">Un proyecto que nació de observar el mundo y decidir cambiarlo.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item reveal" data-side="left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-tag">EL ORIGEN</span>
+          <h3>Una observación que cambió todo</h3>
+          <p>El proyecto nació al presenciar la dificultad real que enfrentan las personas con discapacidad visual al desplazarse en entornos urbanos llenos de obstáculos. Una situación cotidiana se convirtió en el detonante de una pregunta: ¿por qué no existe algo mejor y más accesible?</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-side="right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-tag">EL APRENDIZAJE</span>
+          <h3>Aprender desde cero</h3>
+          <p>Sin experiencia previa en electrónica, el equipo comenzó a estudiar Arduino, soldadura y diseño de circuitos. Cada error fue una lección. Las primeras protoboards y los primeros bocetos dieron forma a la idea que hoy se conoce como Vibreyes.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-side="left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-tag">EL PROTOTIPO</span>
+          <h3>Del concepto al hardware real</h3>
+          <p>Se desarrolló un prototipo funcional con sensores HC-SR04 y motores de vibración integrados en un armazón de lentes. Se diseñó una PCB personalizada y se refinó el código con arquitecturas de máquina de estados para eliminar bloqueos en el sensor.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-side="right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <span class="tl-tag">COMPETENCIA ESTATAL</span>
+          <h3>Vibreyes a nivel San Luis Potosí</h3>
+          <p>El proyecto avanzó a competencia estatal en Ciudad Valles, S.L.P., presentando dos modelos físicos, una protoboard funcional y un póster técnico. Un logro que valida el trabajo de todo el equipo y el impacto potencial del proyecto.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal" data-side="left">
+        <div class="timeline-dot future-dot"></div>
+        <div class="timeline-card future-card">
+          <span class="tl-tag">FUTURO</span>
+          <h3>Visión por computadora y más</h3>
+          <p>La próxima generación de Vibreyes integrará visión por computadora (CNN / YOLO) para identificar no solo obstáculos sino también textos, personas y señales. Mayor autonomía, conectividad inalámbrica y diseño aún más compacto.</p>
+          <div class="future-chips">
+            <span>Computer Vision</span>
+            <span>Wireless</span>
+            <span>CNN / YOLO</span>
+            <span>Batería extendida</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACTO SOCIAL Y FUTURO -->
+  <section id="impacto" class="section impacto-section">
+    <div class="section-header reveal">
+      <span class="section-tag">PROPÓSITO</span>
+      <h2 class="section-title">Impacto <span class="accent">Social</span></h2>
+      <p class="section-desc">La tecnología tiene sentido cuando transforma vidas reales.</p>
+    </div>
+
+    <div class="impacto-grid reveal">
+      <div class="impacto-card big-card">
+        <div class="impacto-icon">
+          <img src="img/millones_personas.png" alt="" width="60" height="60">
+        </div>
+        <h3>285 millones de personas</h3>
+        <p>Según la OMS, ese es el número de personas con discapacidad visual en el mundo. Vibreyes apunta a mejorar la calidad de vida de quienes hoy no tienen acceso a soluciones tecnológicas asequibles.</p>
+      </div>
+
+      <div class="impacto-card">
+        <div class="impacto-icon">
+          <img src="img/accesibilidad_economica.png" alt="" width="60" height="60">
+        </div>
+        <h3>Accesibilidad económica</h3>
+        <p>Diseñado con componentes de bajo costo para que más familias puedan acceder a esta tecnología sin importar su situación económica.</p>
+      </div>
+
+      <div class="impacto-card">
+        <div class="impacto-icon">
+          <img src="img/independencia_dignidad.png" alt="" width="60" height="60">
+        </div>
+        <h3>Independencia y dignidad</h3>
+        <p>Más que un dispositivo, Vibreyes devuelve autonomía. La libertad de moverse sin depender de otra persona es un derecho fundamental.</p>
+      </div>
+
+      <div class="impacto-card">
+        <div class="impacto-icon">
+          <img src="img/alerta_e_impacto.png" alt="" width="60" height="60">
+        </div>
+        <h3>Impacto medible</h3>
+        <p>Altas tasas de detección en interiores y exteriores, respuesta en 200ms y peso de solo 100g. Números que se traducen en vidas más seguras.</p>
+      </div>
+
+      <div class="impacto-card">
+        <div class="impacto-icon">
+          <img src="img/desarrollo_local.png" alt="" width="60" height="60">
+        </div>
+        <h3>Desarrollo local</h3>
+        <p>Un proyecto nacido en preparatoria técnica en México que demuestra que la innovación no necesita grandes laboratorios, solo visión y determinación.</p>
+      </div>
+    </div>
+
+    <div class="futuro-block reveal">
+      <h3 class="futuro-title">Hoja de ruta: <span class="accent">Futuro de Vibreyes</span></h3>
+      <div class="roadmap">
+        <div class="roadmap-step active">
+          <div class="step-num">01</div>
+          <h4>Prototipo funcional</h4>
+          <p>Sensores, motores, PCB y código no bloqueante. Completado.</p>
+          <div class="step-status done">COMPLETADO</div>
+        </div>
+        <div class="roadmap-arrow">→</div>
+        <div class="roadmap-step">
+          <div class="step-num">02</div>
+          <h4>Miniaturización</h4>
+          <p>PCB más compacta, batería integrada y armazón ergonómico de producción.</p>
+          <div class="step-status progress">EN PROGRESO</div>
+        </div>
+        <div class="roadmap-arrow">→</div>
+        <div class="roadmap-step">
+          <div class="step-num">03</div>
+          <h4>Visión por computadora</h4>
+          <p>Integración de cámara con modelos CNN/YOLO para reconocimiento de contexto.</p>
+          <div class="step-status future">PRÓXIMO</div>
+        </div>
+        <div class="roadmap-arrow">→</div>
+        <div class="roadmap-step">
+          <div class="step-num">04</div>
+          <h4>Conectividad y app</h4>
+          <p>Bluetooth, configuración personalizable y asistencia por voz.</p>
+          <div class="step-status future">FUTURO</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MANUAL -->
+  <section id="manual" class="section manual-section">
+    <div class="manual-inner reveal">
+      <img src="img/libretita.png" alt="Manual de usuario">
+      <div class="manual-text">
+        <span class="section-tag">DOCUMENTACIÓN</span>
+        <h2>Manual de <span class="accent">Usuario</span></h2>
+        <p>Descarga el manual completo de uso, configuración y mantenimiento de los lentes Vibreyes. Incluye guía de encendido, interpretación de señales y resolución de problemas.</p>
+      </div>
+      <a href="manual_vibreyes.pdf" class="btn-manual" download>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>Abrir Manual de Usuario (PDF)</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section id="preguntas" class="section preguntas-section">
+    <div class="section-header reveal">
+      <span class="section-tag">SOPORTE</span>
+      <h2 class="section-title">Preguntas <span class="accent">Frecuentes</span></h2>
+    </div>
+
+    <div class="faq-contact-grid">
+      <div class="faq-col reveal">
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>¿Cómo funcionan los lentes Vibreyes?</span>
+              <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>Los lentes utilizan sensores ultrasónicos que emiten ondas de sonido y miden el tiempo que tardan en rebotar en un obstáculo. Cuando detectan algo, un microcontrolador activa los motores de vibración en las patillas para alertar al usuario de forma discreta e inmediata.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>¿A qué distancia detectan obstáculos?</span>
+              <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>El rango de detección va de 30 cm a 160 cm. Esto permite alertar al usuario con suficiente anticipación para detenerse o cambiar de dirección antes de encontrar el obstáculo.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>¿Son recargables?</span>
+              <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>El prototipo actual utiliza una batería externa. En versiones futuras está planificada la integración de batería recargable interna con carga por USB-C para mayor comodidad.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>¿Quién puede utilizarlos?</span>
+              <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>Vibreyes está diseñado para personas con ceguera total o baja visión de cualquier edad. También puede ser útil en entornos de poca iluminación o para personas con movilidad reducida que necesiten apoyo adicional en la detección de obstáculos.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              <span>¿Funciona en exteriores?</span>
+              <svg class="faq-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq-a">
+              <p>Sí. Los sensores HC-SR04 funcionan tanto en interiores como en exteriores, con altas tasas de detección en ambos entornos. El prototipo ha sido probado en pasillos, calles y espacios abiertos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-col reveal">
+        <div class="form-card">
+          <h3>¿Tienes una pregunta?</h3>
+          <p>Escríbenos y te responderemos a la brevedad.</p>
+          <form id="contactForm" action="https://formspree.io/f/xlgolqkp" method="POST" novalidate>
+            <input type="hidden" name="_next" value="https://vibreyes.netlify.app/#preguntas" />
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label for="correo">Correo electrónico</label>
+              <input type="email" id="correo" name="correo" placeholder="tu@correo.com" required />
+            </div>
+            <div class="form-group">
+              <label for="pregunta">Tu pregunta</label>
+              <textarea id="pregunta" name="pregunta" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea>
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              <span>Enviar pregunta</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <div class="form-success" id="formSuccess">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              ¡Mensaje enviado! Te responderemos pronto.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section contacto-section">
+    <div class="section-header reveal">
+      <span class="section-tag">CONTACTO</span>
+      <h2 class="section-title">Contáctanos</h2>
+    </div>
+
+    <div class="contacto-grid reveal">
+      <a href="https://www.instagram.com/vibreyes/" target="_blank" class="contacto-card contacto-card-link">
+        <div class="contacto-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <h4>Instagram</h4>
+        <span>@vibreyes</span>
+      </a>
+
+      <div class="contacto-card">
+        <div class="contacto-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Ubicación</h4>
+        <span>San Luis Potosí, México</span>
+      </div>
+    </div>
+
+    <div class="contacto-msg reveal">
+      <p>¿Quieres colaborar, invertir o conocer más sobre Vibreyes?</p>
+      <a href="#preguntas" class="btn-primary">Envíanos un mensaje</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="18" cy="18" rx="16" ry="10" stroke="url(#eye-grad2)" stroke-width="2"/>
+              <circle cx="18" cy="18" r="5" fill="url(#eye-grad2)"/>
+              <defs>
+                <linearGradient id="eye-grad2" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00e5ff"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-name">VIBREYES</span>
+        </div>
+        <p class="footer-tagline">Tecnología para una movilidad más inteligente.</p>
+      </div>
+
+      <div class="footer-links">
+        <h5>Navegación</h5>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#lentes">Sobre los lentes</a></li>
+          <li><a href="#historia">Nuestra historia</a></li>
+          <li><a href="#impacto">Impacto social</a></li>
+          <li><a href="#manual">Manual</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h5>Proyecto</h5>
+        <ul>
+          <li><a href="#preguntas">Preguntas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="manual_vibreyes.pdf" download>Descargar Manual</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h5>Redes sociales</h5>
+        <ul>
+          <li><a href="https://www.instagram.com/vibreyes/" target="_blank">Instagram</a></li>
+          <li><a href="#preguntas">Email</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Vibreyes. Todos los derechos reservados.</p>
+      <p class="footer-sub">Proyecto de innovación estudiantil — San Luis Potosí, México</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
